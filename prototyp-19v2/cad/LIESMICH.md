@@ -13,6 +13,8 @@ parts modelled from their dimensions, the toolhead PCB and the cables are includ
 | `K2-Prototyp19v2.sc` | Modell in SolidCraft (erstellt mit Version 0.45.0, zuletzt gespeichert mit 0.51.2) mit vollständiger Entstehungsgeschichte; 1969 Merkmale, 626 Körper, baut ohne Fehler |
 | `K2-Prototyp19v2.step.zip` | dieselbe Baugruppe als STEP (AP242), gepackt; entpackt etwa 140 MB |
 | `stl/` | die neun Druckteile (PA-CF) als STL, in Einbaulage – zum Drucken selbst ausrichten |
+| `fertigung/K2-Prototyp19v2_Fertigung_ohne_Gewinde.step.zip` | dieselbe Baugruppe als STEP **ohne eingeschnittene Gewinde** (glatte Kernlöcher), für Fräser und CAM; entpackt etwa 60 MB |
+| `fertigung/gewindeliste.csv` | die 92 Gewindebohrungen: Teil, Gewindegröße, Kernloch-Ø und ein Punkt auf der Bohrungswand (mm, Modellkoordinaten); Trennzeichen Semikolon, Dezimalkomma |
 
 ## Was im Modell fehlt und warum
 
