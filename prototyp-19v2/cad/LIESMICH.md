@@ -10,8 +10,8 @@ parts modelled from their dimensions, the toolhead PCB and the cables are includ
 
 | Datei | Inhalt |
 |---|---|
-| `K2-Prototyp19v2.sc` | Modell in SolidCraft (erstellt mit Version 0.45.0, zuletzt gespeichert mit 0.51.2) mit vollständiger Entstehungsgeschichte; 1873 Merkmale, 626 Körper, baut ohne Fehler |
-| `K2-Prototyp19v2.step.zip` | dieselbe Baugruppe als STEP (AP242), gepackt; entpackt etwa 60 MB |
+| `K2-Prototyp19v2.sc` | Modell in SolidCraft (erstellt mit Version 0.45.0, zuletzt gespeichert mit 0.51.2) mit vollständiger Entstehungsgeschichte; 1969 Merkmale, 626 Körper, baut ohne Fehler |
+| `K2-Prototyp19v2.step.zip` | dieselbe Baugruppe als STEP (AP242), gepackt; entpackt etwa 140 MB |
 | `stl/` | die neun Druckteile (PA-CF) als STL, in Einbaulage – zum Drucken selbst ausrichten |
 
 ## Was im Modell fehlt und warum
@@ -37,4 +37,7 @@ Die Lage dieser Teile ergibt sich aus den Aufnahmen im Modell (Bohrbilder, Tasch
 - Körper mit `PRUEF_`, `TEST_` oder `PK19_Grenze` im Namen sind Prüf- und Bauraumkörper, keine Bauteile.
 - `Kettenhalter_PA-CF` ist die Kabelführung zum Drucker (Stand 29.11.2026); `PRUEF_Kette_…` sind Platzhalter für das Ende der
   Kabelkette, `Kabel_Kopfleitung_…` angenommene Leitungen.
+- Gewinde: In 92 Bohrungen ist das metrische Gewinde als Geometrie eingeschnitten (Merkmale `GW_…`, `KR_Gewinde_…`); die
+  Schrauben selbst sind glatte Zylinder. Bei Schrauben in Kaufteilen und Einsätzen ohne Kernloch im Modell fehlt es.
+- Die Gewindestangen der Messplatte (`DIN976_M3x73_…`) sitzen 4,0 mm tief im Kopfrahmen (vorher 2,5 mm).
 - Die vier Patronenplätze (`…_P-62`, ohne Zusatz, `…_P62`, `…_P124`) sind Kopien derselben Patrone.
