@@ -18,6 +18,7 @@ silicone sock and the belt ends. The replicas are simplified and are not the ori
 | `stl/` | die neun Druckteile (PA-CF) als STL, in Einbaulage – zum Drucken selbst ausrichten |
 | `fertigung/K2-Prototyp19v2_Fertigung_ohne_Gewinde.step.zip` | dieselbe Baugruppe als STEP **ohne eingeschnittene Gewinde** (glatte Kernlöcher), für Fräser und CAM; entpackt etwa 60 MB |
 | `fertigung/gewindeliste.csv` | die 92 Gewindebohrungen: Teil, Gewindegröße, Kernloch-Ø und ein Punkt auf der Bohrungswand (mm, Modellkoordinaten); Trennzeichen Semikolon, Dezimalkomma |
+| `einzeln/` | die Baugruppe in Teilen als STEP (gepackt, ohne eingeschnittene Gewinde, Teile in Einbaulage): Kopf ohne Platine und Patrone, Kopfplatine, Patrone mit Hotend, Ablage mit drei Patronen, Extruder, nachgebaute Kaufteile, Hotend, Adapter |
 
 ## Was im Modell fehlt und warum
 
