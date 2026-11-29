@@ -260,5 +260,6 @@ vier Patronen, Ablage und beide Platinen; der größte Posten sind die Frästeil
 ## CAD-Daten
 
 Im Ordner [`cad/`](cad/): das SolidCraft-Modell mit Entstehungsgeschichte, dieselbe Baugruppe als STEP und die neun Druckteile
-als STL. Bezugsmodelle von Druckerteilen und Kaufteilen, die nicht aus diesem Projekt stammen, sind daraus entfernt – was
-fehlt und warum, steht in [`cad/LIESMICH.md`](cad/LIESMICH.md).
+als STL. Bezugsmodelle von Druckerteilen und Kaufteilen, die nicht aus diesem Projekt stammen, sind daraus entfernt; dafür sind eigene,
+vereinfachte Nachbauten in den gemessenen Maßen enthalten (Linearführung, X-Träger, Riemen, Motor, Lüfter, Sensoren, Messplatte,
+Hotend mit Adapter). Einzelheiten und was weiterhin fehlt, steht in [`cad/LIESMICH.md`](cad/LIESMICH.md).
