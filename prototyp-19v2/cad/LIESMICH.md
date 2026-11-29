@@ -13,7 +13,7 @@ silicone sock and the belt ends. The replicas are simplified and are not the ori
 
 | Datei | Inhalt |
 |---|---|
-| `K2-Prototyp19v2.sc` | Modell in SolidCraft (erstellt mit Version 0.45.0, zuletzt gespeichert mit 0.51.2) mit vollständiger Entstehungsgeschichte; 2204 Merkmale, 663 Körper, baut ohne Fehler |
+| `K2-Prototyp19v2.sc` | Modell in SolidCraft (erstellt mit Version 0.45.0, zuletzt gespeichert mit 0.51.2) mit vollständiger Entstehungsgeschichte; 2522 Merkmale, 660 Körper, baut ohne Fehler |
 | `K2-Prototyp19v2.step.zip` | dieselbe Baugruppe als STEP (AP242), gepackt; entpackt etwa 140 MB |
 | `stl/` | die neun Druckteile (PA-CF) als STL, in Einbaulage – zum Drucken selbst ausrichten |
 | `fertigung/K2-Prototyp19v2_Fertigung_ohne_Gewinde.step.zip` | dieselbe Baugruppe als STEP **ohne eingeschnittene Gewinde** (glatte Kernlöcher), für Fräser und CAM; entpackt etwa 60 MB |
@@ -38,8 +38,16 @@ Weiterhin nicht enthalten:
 
 Hinweise zu den Nachbauten:
 
-- Sie sind vereinfacht: Lüfterschaufeln gerade, Gewinde der Düse glatt, Silikonsocke ohne Rundungen, Fenster der Messplatte
-  nur auf etwa 0,25 mm genau, Messplatte unten 0,2 mm ausgespart.
+- Sie sind vereinfacht: Lüfterschaufeln gerade, Gewinde der Düse glatt, Fenster der Messplatte nur auf etwa 0,25 mm genau,
+  Messplatte unten 0,2 mm ausgespart.
+- Genauer als zuvor nachgebaut: Heizleitungen (Ø 0,35 mm, gebogen; je 2,4 mm³), Fühlerleitung (flache Platte mit zwei
+  Ummantelungen, in die die Heizleitungen eingesteckt sind; ein Körper `TZ_Fuehler`), Mikroschalter (Gehäuse mit zwei
+  Querbohrungen) und Silikonsocke (Wände, Boden, Fenster, Deckel mit Öffnung; Hülle auf etwa 0,06 mm, Fasen und Rundungen
+  unter 0,3 mm fehlen, Volumen etwa 1 % unter dem Bezugsteil, ohne Drahtclip). Bohrbilder von Lüfter und Messplatte
+  sitzen auf den Schraubenachsen; die vier Schrauben der Messplatte überschneiden sich gleich stark (je etwa 5,4 mm³,
+  Gewindesitz).
+- Die Nachbauten sind eingefärbt (Motor dunkelgrau, Wagen, Schiene und Messplatte Stahl, X-Träger und Adapter Alu natur,
+  Riemen und Lüfter schwarz, Düse und Laser Messing, Silikonsocke und Heizleitungen rot, Fühler und PTFE weiß).
 - Der Riemen-Nachbau überschneidet den X-Träger um etwa 125 mm³ und den Kopfrahmen um etwa 15 mm³, weil der Riemen im
   Modell 1,92 mm höher liegt als in seinem Soll-Netz (offener Punkt).
 - Düse und Heizblock überschneiden sich um etwa 42 mm³ je Platz (Gewindesitz, gewollt).
