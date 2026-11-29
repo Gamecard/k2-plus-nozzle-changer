@@ -21,8 +21,9 @@ sich seitdem geändert).*
 
 ## Ansichten
 
-Alle Bilder in diesem Abschnitt stammen aus dem CAD-Modell in `cad/` (Stand 22.11.2026). Begrenzungskörper des Druckers
-(Tür, Glas, Bett, Bauraumgrenzen) sind ausgeblendet.
+Die Bilder `p19v2_…` in diesem Abschnitt stammen aus dem vollständigen Arbeitsmodell (Stand 29.11.2026). Sie zeigen auch die
+Bezugsmodelle von Druckerteilen und Kaufteilen (X-Träger, Schiene, Wagen, Motor, Lüfter, Hotends, Sensoren), die in den CAD-Dateien
+in `cad/` nicht enthalten sind. Begrenzungskörper des Druckers (Tür, Glas, Bett, Bauraumgrenzen) sind ausgeblendet.
 
 ### Gesamtansicht
 
@@ -53,6 +54,16 @@ die Patrone mit dem Heizblock unten.*
 
 *Schräg von hinten unten: Kopfplatine mit Steckern und verlegten Leitungen, darunter Düsenkanal und Bauteillüfter; ganz
 unten die Düse der Patrone.*
+
+### Kabelführung zum Drucker
+
+![Kabelführung von vorn links](bilder/p19v2_kabelfuehrung_vorn_links.png)
+
+![Kabelführung von hinten links](bilder/p19v2_kabelfuehrung_hinten_links.png)
+
+*Kettenhalter (dunkles Druckteil oben links am Kopf): Die Kabelkette des Druckers hängt in einer Gabel aus zwei Laschen mit
+Bohrung Ø 5 mm. Die Leitung läuft hinter der Kopfkante nach oben, über einen Sattel und in einem Kanal nach hinten zur
+Kopfplatine. Der orange, durchscheinende Körper ist nur ein Platzhalter für das Ende der Kette.*
 
 ### Patrone
 
@@ -131,6 +142,12 @@ ISO 2768-mK sind für die Fertigung festgelegt und nicht gesondert nachgerechnet
   Original.
 - **Kopfplatine P19** hinten in der Platinenebene, starr am Kopfrahmen (wegen des Beschleunigungssensors). Beschreibung:
   [`../toolhead-pcb/README.md`](../toolhead-pcb/README.md).
+- **Kabelführung zum Drucker:** ein Druckteil (Kettenhalter) für die vorhandene Kabelkette des K2 Plus. Die Kette sitzt wie am
+  Original in einer Gabel mit Bohrungen Ø 5 mm (lichte Höhe 12,5 mm, aus dem Modell des Original-Kopfs abgeleitet), aber links
+  neben dem Kopf statt oben darauf: Der neue Kopf ist höher, über ihm passt die Kette nicht unter den Glasdeckel. Die Leitung
+  (Versorgung, CAN, USB) läuft in einem Kanal oben links zur Kopfplatine und wird dort mit einem Kabelbinder gehalten. Zwei
+  Schrauben M3 im Messplattenträger. Der Halter ragt links etwa 14,5 mm über die Kopfbreite hinaus, aber nur oberhalb der Höhe,
+  in der die Kette schon heute läuft.
 
 ### Patrone
 
@@ -232,6 +249,8 @@ vier Patronen, Ablage und beide Platinen; der größte Posten sind die Frästeil
   nicht ausgelegt.
 - **Maße von Kaufteilen:** FlowTech-Hotend ohne verlässliche Maße; Maße am echten K2-Original-Hotend nachprüfen; Lüfterkennlinien,
   Federkräfte der Kugeldruckstücke und Schaltabstände der Hall-Sensoren am Muster bestimmen.
+- **Kabelführung zum Drucker:** Maße der Kette (Querschnitt, Zapfen des Endglieds), der Platz links neben dem Kopf am linken
+  Anschlag und die Kettenlänge mit dem versetzten Drehpunkt sind nicht gemessen; vor dem Bau am Drucker prüfen.
 - **Heizplatine** für Heizungen, Fühler und Backup-Schalter der Patronen: nur Konzept.
 - **Klipper:** Makros für Ablegen/Aufnehmen, Belegungstabelle und Sensorabfragen liegen nur als Entwurf vor und sind nicht
   veröffentlicht.
@@ -240,6 +259,6 @@ vier Patronen, Ablage und beide Platinen; der größte Posten sind die Frästeil
 
 ## CAD-Daten
 
-Im Ordner [`cad/`](cad/): das SolidCraft-Modell mit Entstehungsgeschichte, dieselbe Baugruppe als STEP und die acht Druckteile
+Im Ordner [`cad/`](cad/): das SolidCraft-Modell mit Entstehungsgeschichte, dieselbe Baugruppe als STEP und die neun Druckteile
 als STL. Bezugsmodelle von Druckerteilen und Kaufteilen, die nicht aus diesem Projekt stammen, sind daraus entfernt – was
 fehlt und warum, steht in [`cad/LIESMICH.md`](cad/LIESMICH.md).
