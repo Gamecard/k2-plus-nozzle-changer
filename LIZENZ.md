@@ -1,4 +1,4 @@
-# Lizenz und Haftung – K2 Plus Nozzle Changer (Düsenwechsler, Kopfplatine P19, CM5-Trägerplatine)
+# Lizenz – K2 Plus Nozzle Changer (Düsenwechsler, Kopfplatine P19, CM5-Trägerplatine)
 
 Gilt für dieses Repository ab dem Stand vom 22.11.2026:
 
@@ -30,7 +30,7 @@ SPDX-Kennung `CERN-OHL-W-2.0`. Der vollständige, maßgebliche Lizenztext liegt 
 ### Hinweis nach der Lizenz (Notice)
 
 ```
-Copyright k2-cfs-research 2026.
+Copyright Gamecard 2026.
 
 This source describes Open Hardware and is licensed under the CERN-OHL-W v2.
 
@@ -68,7 +68,7 @@ spätere Version (SPDX-Kennung `GPL-3.0-or-later`). Der vollständige Lizenztext
 [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt) (Quelle: <https://www.gnu.org/licenses/gpl-3.0.txt>).
 
 ```
-Copyright (C) 2026 k2-cfs-research
+Copyright (C) 2026 Gamecard
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -95,24 +95,12 @@ offenlegen.
 ## Status
 
 Platinen und Mechanik sind **Alpha-Stände**: Die Kopfplatine, die Trägerplatine Alpha 2 und die Mechanik sind noch nicht
-gefertigt und nicht am Gerät erprobt. Die Entwürfe können Fehler enthalten. Es gibt keine Zusage, dass danach gefertigte
-Teile funktionieren, passen oder sicher sind.
-
-## Haftungsausschluss
-
-Die Platinen arbeiten mit 24–48 V, hohen Strömen, Heiz- und Motorlasten und direkt
-mit der Elektronik eines 3D-Druckers. Fehler können den Drucker, angeschlossene Geräte oder Gebäude beschädigen und Brände
-verursachen.
-
-Die Lizenz schließt Gewährleistung und Haftung aus (Abschnitt 6 der CERN-OHL-W v2). Ergänzend gilt: Eine Haftung der
-Autoren für Schäden jeder Art, die aus Nachbau, Einbau oder Betrieb entstehen, ist ausgeschlossen. Unberührt bleibt die Haftung für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben,
-Körper oder Gesundheit, soweit sie gesetzlich nicht ausgeschlossen werden kann. Es besteht kein Support-Anspruch. Der Umbau
-kann Gewährleistung und Garantie gegenüber dem Hersteller des Druckers beeinträchtigen.
+gefertigt und nicht am Gerät erprobt. Die Entwürfe können Fehler enthalten.
 
 ---
 
 **English summary:** Hardware designs (toolhead PCB, CM5 carrier board and mechanics), not yet built or tested. Hardware design files are
 licensed under CERN-OHL-W v2 (weakly reciprocal), see `LICENSE`; program code (generator, tools, build script, Klipper
 example configuration) under GPL-3.0-or-later, see `LICENSE-GPL-3.0.txt`.
-No warranty; liability excluded. KiCad library parts, manufacturer data
+KiCad library parts, manufacturer data
 and third-party printer models are not covered by this licence.

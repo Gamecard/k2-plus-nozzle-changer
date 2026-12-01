@@ -8,7 +8,7 @@ The KiCad files are produced by a Python generator (`bauen.sh`); Gerber, BOM and
 Status: not yet manufactured or tested.
 
 Stand: Schaltplan und Layout sind vollständig und bestehen die automatischen Prüfungen; gefertigt oder in Betrieb genommen
-wurde die Platine noch nicht. Lizenz und Haftung: [`../LIZENZ-UND-HAFTUNG.md`](../LIZENZ-UND-HAFTUNG.md).
+wurde die Platine noch nicht. Lizenz: [`../LIZENZ.md`](../LIZENZ.md).
 
 ![Platine von oben (KiCad-3D-Ansicht)](doku/bilder/render_oben.png)
 

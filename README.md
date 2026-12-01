@@ -9,8 +9,8 @@ pick-and-place files. Status: designed and checked by calculation and simulation
 printer. Not affiliated with Creality. Licences: hardware design CERN-OHL-W v2 (`LICENSE`), program code
 GPL-3.0-or-later (`LICENSE-GPL-3.0.txt`).
 
-Stand: konstruiert und rechnerisch geprüft, noch nicht gebaut und nicht am Drucker erprobt. Lizenz und Haftung:
-[`LIZENZ-UND-HAFTUNG.md`](LIZENZ-UND-HAFTUNG.md).
+Stand: konstruiert und rechnerisch geprüft, noch nicht gebaut und nicht am Drucker erprobt. Lizenz:
+[`LIZENZ.md`](LIZENZ.md).
 
 ## Worum es geht
 
@@ -55,7 +55,7 @@ Die nächste Patrone soll schon in der Ablage vorgeheizt werden. Gerechnet ergib
 | [`toolhead-pcb/`](toolhead-pcb/) | Eigene Kopfplatine „P19, Fassung 10“: KiCad-Projekt, Python-Generator, Fertigungsdaten für JLCPCB, Schaltungsbeschreibung, Kabelliste, Prüfberichte, Klipper-Beispielkonfiguration |
 | [`LICENSE`](LICENSE) | Lizenztext CERN-OHL-W v2 (Hardware-Entwurf) |
 | [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt) | Lizenztext GNU GPL Version 3 (Programmcode) |
-| [`LIZENZ-UND-HAFTUNG.md`](LIZENZ-UND-HAFTUNG.md) | Lizenzhinweis, Kurzfassung, Ausnahmen, Haftungsausschluss |
+| [`LIZENZ.md`](LIZENZ.md) | Lizenzhinweis, Kurzfassung, Ausnahmen |
 
 ## Die Kopfplatine in einem Satz
 
@@ -104,12 +104,12 @@ fertig entworfen und geprüft, aber noch nicht gefertigt. Einzelheiten: [`cm5-ca
   Teile in der Bestellvorschau ansehen; das neue Kabel Drucker → Kopf ist zu konfektionieren.
 - Einige Kabelabgänge an Geräten (Bauteillüfter, LED-Kette, Probe) sind angenommen, nicht gemessen.
 
-## Lizenz und Haftung
+## Lizenz
 
 Der Hardware-Entwurf steht unter der **CERN Open Hardware Licence Version 2 – Weakly Reciprocal (CERN-OHL-W v2)**, der
 Programmcode (Generator, Werkzeuge, Bauskript, Klipper-Beispiel) unter der **GNU General Public License Version 3 oder
-später**. Die vollständigen Lizenztexte enthalten [`LICENSE`](LICENSE) und [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt); Kurzfassung, Ausnahmen (KiCad-Bibliotheken, Herstellerdaten, fremde Modelle) und den
-Haftungsausschluss enthält [`LIZENZ-UND-HAFTUNG.md`](LIZENZ-UND-HAFTUNG.md). Hinweis: Die Platinen arbeiten mit
+später**. Die vollständigen Lizenztexte enthalten [`LICENSE`](LICENSE) und [`LICENSE-GPL-3.0.txt`](LICENSE-GPL-3.0.txt); Kurzfassung und Ausnahmen (KiCad-Bibliotheken, Herstellerdaten, fremde Modelle)
+enthält [`LIZENZ.md`](LIZENZ.md). Hinweis: Die Platinen arbeiten mit
 bis zu 48 V, Motor- und Heizlasten.
 
 ## Hinweis zu Marken

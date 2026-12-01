@@ -7,7 +7,7 @@ debug console connectors. The KiCad files are produced by a Python generator. St
 (ERC/DRC clean), not yet manufactured or tested. Predecessor Alpha 1 was built and runs in the printer.
 
 Stand: Entwurf fertig und geprüft, noch nicht gefertigt und nicht erprobt. Lizenz: Hardware-Unterlagen **CERN-OHL-W v2**,
-Programmcode (Generator, Werkzeuge) **GPL-3.0-or-later**; Lizenz und Haftung: [`../LIZENZ-UND-HAFTUNG.md`](../LIZENZ-UND-HAFTUNG.md).
+Programmcode (Generator, Werkzeuge) **GPL-3.0-or-later**; Einzelheiten: [`../LIZENZ.md`](../LIZENZ.md).
 Quelle: `github.com/Gamecard/k2-plus-nozzle-changer`.
 
 > **Status (22.11.2026): Alpha 2 – Entwurf, nicht bestellt, nicht gefertigt.** Grundlage ist Alpha 1 (gefertigt, seit

@@ -1184,7 +1184,7 @@ def beschriftung(ausgabe=None):
             _n = len(weg)
             if platzieren(1, "Name", [f"P19 F{_f} {_d}", f"P19 F{_f}"], seite, (W / 2, H / 2, W / 2, H / 2), 60, SILK_H, zusatz=0.5):
                 del weg[_n - 1:_n]      # der Vermerk „weggelassen“ des ersten Versuchs entfällt
-    if getattr(k, "F10", False):      # [F10] Lizenzvermerk im Druck (CERN-OHL-W v2, siehe LIZENZ-UND-HAFTUNG.md); Quellort folgt mit der Veröffentlichung
+    if getattr(k, "F10", False):      # [F10] Lizenzvermerk im Druck (CERN-OHL-W v2, siehe LIZENZ.md); Quellort folgt mit der Veröffentlichung
         for seite in ("oben", "unten"):
             platzieren(1, "Lizenz", LIZENZ_TEXTE, seite, (W / 2, H / 2, W / 2, H / 2), 60, SILK_H, zusatz=1.0)
         for seite in ("unten", "oben"):      # Quellort (CERN-OHL-W v2 Abschnitt 4: möglichst sichtbar auf der Platine) – einmal genügt
