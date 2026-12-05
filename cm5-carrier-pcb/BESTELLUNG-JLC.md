@@ -93,6 +93,7 @@ Durchsteckteile und werden vom Bestücker von Hand gelötet.
 | Y1 40 MHz | C426990 | 1 307 | 1 | |
 | F1 Littelfuse 0157003.DR | C187520 | 1 473 | 1 | |
 | D8 SMFJ28A | C5439963 | 3 124 | 1 | |
+| C50 Dämpfungs-Elko 47 µF/50 V Ø6,3 × 7,7, Lelon VEJ470M1HTR-0607 (Abfrage 05.12.2026) | C49439912 | 14 883 | 1 | Erweiterungsteil (kein Basic, Aufschlag für das Rüsten); Aluminium, **kein Polymer** (ESR wird gebraucht); Ersatz: KNSCHA RVT47UF50V67RV0029 (C2887275, 172 802) oder DMBJ RVT1H470M0607 (C970679, 21 968), gleiche Bauform |
 | alle übrigen | – | > 3 900 | – | Basic-Teile > 500 000 |
 
 Die Alpha-1-Buchse Hirose FH12-22S (C597981) ist **nicht mehr lieferbar** (Bestand 0) und wird in Alpha 2 nicht
@@ -113,6 +114,7 @@ gleichen Bauformen abgeleitet). Besonders:
 | D19/D20 (SOT-23-6, unten) | Pin 1 wie in `pin1-liste.txt` |
 | U17 (unten) | wie U10–U13 |
 | D16 (SOD-123F, unten) | Kathodenring auf Pad 1 (DISP_5V), nicht auf GND |
+| **C50** (Elko, oben) | Fasenseite/Minusband des Gehäuses zeigt zum Pad 2 (GND, Südseite), Pad 1 (+) liegt nördlich zu den VIN24-Vias; Zuschlag 180° im Generator (EasyEDA-Pad 1 rechts) – in der JLC-Vorschau gegenprüfen |
 
 ## 6. Nach dem Bezahlen
 

@@ -8,6 +8,7 @@ Comment,Designator,Footprint,LCSC Part #,MPN,Manufacturer,Quantity,Notes
 22u25,"C14,C15,C16,C17,C19,C20,C21",C_1206_3216Metric,C12891,CL31A226KAHNNNE,Samsung Electro-Mechanics,7,"Basic; UNTERSEITE: C14,C15,C16,C17,C19,C20,C21"
 1n2kV,C28,C_1206_3216Metric,C9196,1206B102K202NT,FH (Guangdong Fenghua),1,Basic; UNTERSEITE: C28
 22u6,"C35,C36,C38,C48,C49",C_0805_2012Metric,C5674,CL21A226MQQNNNE,Samsung Electro-Mechanics,5,"Extended; UNTERSEITE: C35,C36,C38,C48,C49"
+47µ50,C50,CP_Elec_6.3x7.7,C49439912,VEJ470M1HTR-0607,Lelon,1,Extended
 USBLC6-2SC6,"D1,D2,D3,D20",SOT-23-6,C7519,USBLC6-2SC6,STMicroelectronics,4,"Extended; Pin 1/Drehung in der JLC-Vorschau prüfen; UNTERSEITE: D3,D20"
 SRV05-4,"D4,D19",SOT-23-6,C5240367,SRV05-4,TWGMC,2,"Extended; Pin 1/Drehung in der JLC-Vorschau prüfen; UNTERSEITE: D4,D19"
 SM712,D5,SOT-23,C502564,SM712,MDD (Microdiode),1,Extended; Pin 1/Drehung in der JLC-Vorschau prüfen; UNTERSEITE: D5

@@ -8,6 +8,7 @@
 "C14-C17,C19-C21","22u25","22 µF 25 V X5R 1206","Hersteller (JLCPCB SMT)","C12891","CL31A226KAHNNNE","Samsung Electro-Mechanics","Capacitor_SMD:C_1206_3216Metric","7",""
 "C28","1n2kV","1 nF 2 kV X7R 1206","Hersteller (JLCPCB SMT)","C9196","1206B102K202NT","FH (Guangdong Fenghua)","Capacitor_SMD:C_1206_3216Metric","1",""
 "C35,C36,C38,C48,C49","22u6","22 µF 6,3 V X5R 0805","Hersteller (JLCPCB SMT)","C5674","CL21A226MQQNNNE","Samsung Electro-Mechanics","Capacitor_SMD:C_0805_2012Metric","5",""
+"C50","47µ50","47 µF 50 V Aluminium-Elektrolyt SMD Ø6,3 × 7,7 mm (Dämpfung Einstecken, ESR ≈ 0,3–1 Ω), OBERSEITE","Hersteller (JLCPCB SMT)","C49439912","VEJ470M1HTR-0607","Lelon","Capacitor_SMD:CP_Elec_6.3x7.7","1",""
 "D1,D2","USBLC6-2SC6","ESD USB-Paar, SOT-23-6, OBERSEITE, Durchgang 1–6 / 3–4; VBUS (Pin 5) frei: bei verdrehtem Flachkabel keine Rückspeisung in die CM5-3,3 V","Hersteller (JLCPCB SMT)","C7519","USBLC6-2SC6","STMicroelectronics","Package_TO_SOT_SMD:SOT-23-6","2",""
 "D3","USBLC6-2SC6","ESD USB-Paar J10, SOT-23-6, UNTERSEITE; VBUS-Pin offen (wie D1/D2, Pin 5 liegt zwischen den Durchführungen)","Hersteller (JLCPCB SMT)","C7519","USBLC6-2SC6","STMicroelectronics","Package_TO_SOT_SMD:SOT-23-6","1",""
 "D4","SRV05-4","ESD 4 Leitungen, SOT-23-6, UNTERSEITE, Flachkabel-Seite; VP (Pin 5) frei","Hersteller (JLCPCB SMT)","C5240367","SRV05-4","TWGMC","Package_TO_SOT_SMD:SOT-23-6","1",""

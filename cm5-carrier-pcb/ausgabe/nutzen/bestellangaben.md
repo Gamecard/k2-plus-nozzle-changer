@@ -16,7 +16,7 @@ Erzeugt vom Generator. Bestellt wird **der Nutzen** `nutzen/k2-cm5-traeger-nutze
 | Min. via hole | Standard (0,3 mm; einzelne 0,2-mm-Bohrungen mit Ø ≥ 0,5 mm) |
 | Confirm Production File | **Yes** |
 | PCBA Type | Standard, **beide Seiten** |
-| Bestückte Positionen | 146 (oben 28, unten 118); 64 Sorten, davon 19 Basic |
+| Bestückte Positionen | 147 (oben 29, unten 118); 65 Sorten, davon 19 Basic |
 | X-ray | Yes: U7 (WSON-12), U8 (VQFN-HR-12), D7 (USON-10), J10 (USB-C stehend, Pins unter dem Gehäuse) |
 | Depanel | No (Platine an den Mausbiss-Stegen selbst herausbrechen) |
 | Assembly Remark | siehe unten |

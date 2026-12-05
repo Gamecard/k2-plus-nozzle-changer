@@ -639,6 +639,13 @@ def bauteile():
     C("C9", "10u50", "VIN24", "GND", "Wandler", "Eingang Wandler", fp=C1206_FP)
     C("C10", "10u50", "VIN24", "GND", "Wandler", "Eingang Wandler", fp=C1206_FP)
     C("C11", "100n", "VIN24", "GND", "Wandler", "HF-Abblockung Wandler")
+    # 05.12.2026: Dämpfungs-Elko am Wandlereingang. Beim Einstecken des XT30 unter Spannung schwingt VIN mit Kabel-L und
+    # den Keramiken C9/C10 (Simulation: ≈ 38,8 V, Abs.-Max. LMR51450 38 V); der Aluminium-Elko (kein Polymer: ESR
+    # ≈ 0,3–1 Ω ist erwünscht) dämpft das. OBERSEITE (Unterseite erlaubt nur 2 mm), + = Pad 1 an VIN24, − = Pad 2 an GND.
+    T.append(Teil("C50", "Device:C_Polarized", "47µ50", "Capacitor_SMD:CP_Elec_6.3x7.7", {"1": "VIN24", "2": "GND"}, "Wandler",
+                  bem="47 µF 50 V Aluminium-Elektrolyt SMD Ø6,3 × 7,7 mm (Dämpfung Einstecken, ESR ≈ 0,3–1 Ω), OBERSEITE",
+                  beschr="Dämpfungs-Elko Wandlereingang (Pol: Pad 1 = + an VIN24)", bestueckung=HERSTELLER,
+                  lcsc="C49439912", mpn="VEJ470M1HTR-0607", hersteller="Lelon", hoehe=7.7))
     C("C12", "100n", "WANDLER_SW", "WANDLER_BOOT", "Wandler", "Bootstrap")
     T.append(Teil("L1", "Device:L", "4,7µH", "Inductor_SMD:L_Changjiang_FXL0630", {"1": "WANDLER_SW", "2": "WANDLER_5V"},
                   "Wandler", bem="4,7 µH, Isat 9 A, 7 x 6,6 x 3 mm, OBERSEITE", beschr="Wandler-Drossel",
@@ -1891,6 +1898,11 @@ def pruefe_netzliste(pfad):
         fehler.append(f"J10_VBUS: nur J10, ESD, TVS, JP5: {sorted(nets.get('J10_VBUS', []))}")
     if nets.get("MUX_IN2") != {("JP5", "2"), ("U8", "2"), ("C18", "1")}:
         fehler.append(f"MUX_IN2: nur JP5, U8-IN2, C18: {sorted(nets.get('MUX_IN2', []))}")
+    # Dämpfungs-Elko C50 (Aluminium, gepolt): Pad 1 (+) an VIN24, Pad 2 (−) an GND, Wandler-Eingang mit C9/C10/C11
+    if ("C50", "1") not in nets.get("VIN24", set()) or ("C50", "2") not in nets.get("GND", set()):
+        fehler.append("C50 (Dämpfungs-Elko): Pad 1 (+) muss an VIN24, Pad 2 (−) an GND liegen")
+    if not {("C9", "1"), ("C10", "1"), ("C11", "1"), ("U7", "9")} <= nets.get("VIN24", set()):
+        fehler.append("VIN24: C9/C10/C11 und U7 Pin 9 müssen im selben Netz wie C50 liegen")
     # --- 3. 24 V nur an J7 (Eingang); nie an Signalsteckern; kein 24-V-Ausgang mehr (Weg A, 24.10.2026) ---
     for n in nets:
         if n.startswith(("VIN24", "TH_")) or n == "WANDLER_SW":
@@ -2297,6 +2309,9 @@ def pcb_positionen():
     P["C9"] = (39.6, 3.2, 90, u)
     P["C10"] = (39.6, 8.2, 90, u)
     P["C11"] = (42.6, 8.6, 0, u)
+    # Dämpfungs-Elko Wandlereingang (Oberseite, KiCad 84,6 | 44,8; westlich der HDMI-Paare, außerhalb des CM5):
+    # Drehung 270: Pad 1 (+) im Norden Richtung VIN24-Vias, Pad 2 (−) im Süden
+    P["C50"] = (34.6, 4.8, 270, o)
     P["C12"] = (45.8, 8.4, 90, u)
     P["R26"] = (34.6, 2.6, 90, u)
     P["R27"] = (36.6, 2.6, 90, u)
@@ -2668,6 +2683,10 @@ DSI_GRUPPEN = ("DSI_D0", "DSI_D1", "DSI_C", "DSI_D2", "DSI_D3")
 DSI_W = 0.2                # DSI 100 Ω wie Ethernet: 0,20/0,20 mm
 
 
+STAMM_X = 56.0                  # In2-Stamm WANDLER_5V (L1 -> U8), Achse in Generator-Koordinaten
+STAMM_Y1 = 48.3                 # Ende der festen 2-mm-Bahn vor der Via-Gruppe an U8
+
+
 def feste_leitungen(K, pp):
     """Alle fest verlegten Verbindungen (Paare, J1-Fächer, J10, Ethernet, Leistungsstreifen) in K eintragen.
     pp(ref, pin) -> Padmitte (x, y)."""
@@ -2864,21 +2883,18 @@ def feste_leitungen(K, pp):
     o1, o8, i7 = pp("U8", "1"), pp("U8", "8"), pp("U8", "7")
     K.bahn((o1[0], o1[1] - 0.4), (o8[0], o8[1] + 0.5), 0.4, "MUX_OUT", "B")
     K.zug([(o8[0], o8[1] + 0.5), (o8[0] - 0.25, 48.3), (r24_1[0], 49.6), (r24_1[0], r24_1[1])], 0.6, "MUX_OUT", "B")
-    vin1 = (i7[0] + 0.05, 49.3)
-    K.zug([(i7[0], i7[1] + 0.45), vin1], 0.4, "WANDLER_5V", "B")
-    K.via_setzen(vin1, "WANDLER_5V", 0.6, 0.3)
-    K.via_setzen((vin1[0] + 1.0, 49.3), "WANDLER_5V", 0.6, 0.3)
-    K.bahn(vin1, (vin1[0] + 1.0, 49.3), 0.6, "WANDLER_5V", "B")
+    # Alpha 2 (05.12.2026): Anbindung von U8 Pin 7, die Via-Gruppen an U8 und am L1-Ende sowie der In2-Stamm werden in
+    # leistungspfad_verstaerken() gesetzt (nach allen anderen festen Leitungen, mit Freiprüfung); hier nur der Stamm
+    # selbst (2 mm auf In2 bis vor U8, ergänzt durch die Stammfläche in fertigstellen()).
     l1_2, l1_1 = pp("L1", "2"), pp("L1", "1")
     # Stamm auf In2 (L3 = Versorgungslage), damit L1 für das DSI-Bündel frei bleibt; 4 Vias in der Spalte zwischen
-    # C15/C16 (GND, unten) und C17, unterhalb der J9b-Lasche; 2 Vias an U8
+    # C15/C16 (GND, unten) und C17, unterhalb der J9b-Lasche
     xs2 = 56.22
     K.bahn(l1_2, (xs2, l1_2[1]), 2.0, "WANDLER_5V")
     K.bahn((xs2, 4.3), (xs2, 7.3), 1.0, "WANDLER_5V")
     for yv in (4.3, 5.3, 6.3, 7.3):
         K.via_setzen((xs2, yv), "WANDLER_5V", 0.6, 0.3)
-    K.zug([(xs2, 4.3), (xs2, 7.5), (56.0, 8.0), (56.0, 48.3), (vin1[0] + 1.0, 49.3)], 2.0, "WANDLER_5V", "I2")
-    K.bahn((vin1[0] + 1.0, 49.3), vin1, 0.8, "WANDLER_5V")
+    K.zug([(xs2, 4.3), (xs2, 7.5), (56.0, 8.0), (STAMM_X, STAMM_Y1)], 2.0, "WANDLER_5V", "I2")
     # ---------- Schaltknoten Wandler: U7 SW (unten) -> Vias -> L1 Pad 1 (oben) ----------
     sw = [pp("U7", n) for n in ("1", "2", "3")]
     xs = sw[0][0]
@@ -3295,6 +3311,115 @@ def vin24_wege(K, pads, pp):
         if not K.frei("via", (vp, d / 2, b), netz, None, pads):
             raise RuntimeError(f"{netz}: Via {vp} nicht frei")
         K.via_setzen(vp, netz, d, b, gruppe="24V-Eingang")
+
+
+def leistungspfad_verstaerken(K, pads, pp):
+    """05.12.2026, zwei Änderungen an der Platine (alles frei geprüft, sonst Abbruch):
+    1. Dämpfungs-Elko C50 (Oberseite): Pad 1 (+) kurz und breit (1,0 mm F.Cu) an die VIN24-Vias westlich der HDMI-Paare
+       (und über sie auf B.Cu zu C9/U7), Pad 2 (−) an die GND-Fläche F.Cu mit mehreren Vias auf In1.
+    2. Leistungspfad WANDLER_5V und GND: Via-Gruppe an U8 Pin 7 (≥ 6 Vias 0,6/0,3 mit Streifen auf B.Cu/F.Cu/In2, Anschluss an
+       den Stamm), zusätzliche Vias am L1-Ende, 6 GND-Vias im Wärmepad von U7. Die breite In2-Stammfläche entsteht
+       nach dem Routing in stammflaeche_in2()."""
+    VD, VB = 0.6, 0.3                  # Strom-Via wie sonst für Leistung (VIA-Vorgabe Generator)
+
+    def via(p, netz, d=VD, b=VB):
+        if not K.frei("via", (p, d / 2, b), netz, None, pads):
+            return False
+        K.via_setzen(p, netz, d, b)
+        return True
+
+    def strecke(pfad, w, netz, lage):
+        if not all(K.frei("seg", (a, b, w), netz, lage, pads) for a, b in zip(pfad, pfad[1:])):
+            return False
+        K.zug(pfad, w, netz, lage)
+        return True
+    # ---------- 1. Dämpfungs-Elko C50 ----------
+    c50p, c50m = pp("C50", "1"), pp("C50", "2")
+    via_w = (36.9, 0.2)                                     # VIN24-Via (vin24_wege), Weg nach B.Cu zu C9
+    y_br = c50p[1] - 1.2
+    if not strecke([(c50p[0], y_br), (via_w[0], y_br), via_w], 1.0, "VIN24", "F"):
+        raise RuntimeError("C50: Anbindung Pad 1 an die VIN24-Vias nicht frei")
+    n_gnd = 0
+    for vx, ax in ((c50m[0] - 1.45, c50m[0] - 0.75), (c50m[0] + 1.45, c50m[0] + 0.75)):
+        for dy in (-1.1, 0.0, 1.1):
+            vp = (round(vx, 3), round(c50m[1] + dy, 3))
+            if via(vp, "GND", 0.6, 0.3):
+                if strecke([(ax, vp[1]), vp], 0.5, "GND", "F"):
+                    n_gnd += 1
+                else:
+                    K.via.pop()                             # Via ohne Anbindung wieder zurücknehmen
+    if n_gnd < 3:
+        raise RuntimeError(f"C50: nur {n_gnd} GND-Vias an Pad 2 frei (mindestens 3)")
+    # ---------- 2a. U7: zusätzliche GND-Vias im Wärmepad (Pad 13, 1,5 × 2,5 mm) ----------
+    ep = pp("U7", "13")
+    n_ep = 0
+    for dy in (-0.7, 0.0, 0.7):
+        for dx in (-0.35, 0.35):
+            if via((round(ep[0] + dx, 3), round(ep[1] + dy, 3)), "GND"):
+                n_ep += 1
+    if n_ep < 4:
+        raise RuntimeError(f"U7: nur {n_ep} GND-Vias im Wärmepad frei (mindestens 4)")
+    # ---------- 2a-2. MUX_PR1 (U8 Pin 6 -> R30 Pad 1) fest: B.Cu nach Osten, Via (107,5|87,7) neben dem Stamm-Ende, F.Cu
+    # diagonal nach Nordwesten, Via im R30-Pad 1 (Wegsuche auf dem routingreifen Stand 05.12.2026; frei geprüft). Der Router
+    # fand im Lauf mit der großen Via-Gruppe keinen Weg mehr ----------
+    p6, r30 = pp("U8", "6"), pp("R30", "1")
+    wb = [p6, (56.9, 47.2), (57.2, 47.5), (57.5, 47.7)]
+    wf = [(57.5, 47.7), (57.2, 47.5), (53.9, 44.2), r30]
+    if not (all(K.frei("seg", (a_, b_, 0.15), "MUX_PR1", "B", pads) for a_, b_ in zip(wb, wb[1:])) and
+            all(K.frei("seg", (a_, b_, 0.15), "MUX_PR1", "F", pads) for a_, b_ in zip(wf, wf[1:])) and
+            K.frei("via", (wb[-1], 0.3, 0.3), "MUX_PR1", None, pads) and K.frei("via", (r30, 0.3, 0.3), "MUX_PR1", None, pads)):
+        raise RuntimeError("MUX_PR1: fester Weg nicht frei")
+    K.zug(wb, 0.15, "MUX_PR1", "B")
+    K.zug(wf, 0.15, "MUX_PR1", "F")
+    K.via_setzen(wb[-1], "MUX_PR1", 0.6, 0.3)
+    K.via_setzen(r30, "MUX_PR1", 0.6, 0.3)
+    # ---------- 2b. U8 (Pin 7 = IN1): Via-Gruppe, Streifen auf B.Cu (Pad-Seite), F.Cu und In2 ----------
+    i7 = pp("U8", "7")
+    reihen = (48.15, 49.0, 49.85)
+    spalten = (55.3, 56.0)
+    gesetzt = []
+    for y in reihen:
+        for x in spalten:
+            if via((x, y), "WANDLER_5V"):
+                gesetzt.append((x, y))
+    if len(gesetzt) < 6:
+        raise RuntimeError(f"U8: nur {len(gesetzt)} Strom-Vias für WANDLER_5V frei (mindestens 6)")
+    ys = sorted({y for _, y in gesetzt})
+    xs_ = sorted({x for x, _ in gesetzt})
+    anbind = [i7, (i7[0], i7[1] + 0.8), (xs_[0], ys[min(1, len(ys) - 1)])]
+    if not strecke(anbind, 0.4, "WANDLER_5V", "B"):
+        raise RuntimeError("U8 Pin 7: Anbindung auf B.Cu nicht frei")
+    for lage, w in (("B", 0.8), ("F", 0.8), ("I2", 1.0)):
+        for y in ys:
+            xr = [x for x, yy in gesetzt if yy == y]
+            if len(xr) > 1 and not strecke([(min(xr), y), (max(xr), y)], w, "WANDLER_5V", lage):
+                raise RuntimeError(f"U8: Streifen y={y} auf {lage} nicht frei")
+        xl = xs_[0]
+        if len(ys) > 1 and not strecke([(xl, ys[0]), (xl, ys[-1])], w, "WANDLER_5V", lage):
+            raise RuntimeError(f"U8: Senkrechtstreifen auf {lage} nicht frei")
+    K.zug([(STAMM_X, STAMM_Y1), (xs_[1] if len(xs_) > 1 else xs_[0], ys[0])], 2.0, "WANDLER_5V", "I2")
+    # ---------- 2c-0. L1-Pad 2: Vias im Pad direkt auf einen In2-Streifen (sonst nimmt der Strom den Umweg über die
+    # Kondensator-Vias und die B.Cu-Fläche: 2 Vias mit je 2,1 A in der Rechnung) ----------
+    l12 = pp("L1", "2")
+    if not strecke([l12, (56.0, l12[1])], 2.0, "WANDLER_5V", "I2"):
+        raise RuntimeError("L1: In2-Streifen vom Pad 2 zum Stamm nicht frei")
+    n_pad = 0
+    for yy in (-1.2, -0.4, 0.4, 1.2):
+        for xx in (0.0, 0.8):
+            if via((round(l12[0] + xx, 3), round(l12[1] + yy, 3)), "WANDLER_5V"):
+                n_pad += 1
+    if n_pad < 6:
+        raise RuntimeError(f"L1 Pad 2: nur {n_pad} Vias frei (mindestens 6)")
+    # ---------- 2c. L1-Ende: weitere Vias (die ersten vier sitzen in der Spalte x = 56,22) ----------
+    n_l1 = 0
+    for x, y in ((56.22, 8.3), (56.22, 9.3), (57.0, 7.3), (57.0, 8.3), (57.0, 9.3), (57.0, 6.5), (55.45, 8.3), (55.45, 9.3)):
+        if via((x, y), "WANDLER_5V"):
+            n_l1 += 1
+            strecke([(x, 7.3), (x, y)], 0.8, "WANDLER_5V", "F")
+    if n_l1 < 3:
+        raise RuntimeError(f"L1-Ende: nur {n_l1} zusätzliche Vias frei (mindestens 3)")
+    print(f"Leistungspfad: C50 {n_gnd} GND-Vias, U7-Wärmepad {n_ep} GND-Vias, U8 {len(gesetzt)} Vias WANDLER_5V, "
+          f"L1-Ende +{n_l1} Vias, L1-Pad {n_pad} Vias.")
 
 
 def feste_kurzwege(K, pads, pp):
@@ -3994,7 +4119,7 @@ def siebdruck_texte(pp):
          ("22", pp("J12", "22")[0] - 1.45, pp("J12", "22")[1] - 1.7, 0.8, 0, None),
          ("J13 Display-5V", 71.6, -12.6, 0.8, 0, None),
          ("J16 HDMI · n. b.", 47.6, -4.3, 0.8, 0, None),
-         ("J17 USB-A Touch", 29.0, 0.45, 0.8, 0, None),
+         ("J17 USB-A Touch", 27.4, 0.45, 0.8, 0, None),
          ("J14 Lüfter", 65.9, pp("J14", "1")[1] - 1.3, 0.8, 90, None),
          ("J15 UART", pp("J15", "2")[0] - 4.9, pp("J15", "2")[1], 0.8, 90, None),
          ("3V3", 28.1, 50.3, 0.8, 0, None), ("ACT", 32.1, 50.3, 0.8, 0, None), ("LNK", 36.1, 50.3, 0.8, 0, None),
@@ -4151,6 +4276,7 @@ def platine(netzliste):
     if fehlend:
         raise RuntimeError(f"CM5-Fanout: kein Platz für Pins {fehlend}")
     feste_kurzwege(K, pads, pp)
+    leistungspfad_verstaerken(K, pads, pp)
     offen = flaechen_fanout(K, pads, fps)
     if offen:
         print(f"Flächen-Fanout: kein Platz an {', '.join(offen)} (Anbindung später über Flächen/Nachbinden)")
@@ -4624,6 +4750,148 @@ def leistungsflaechen(board):
             board.Add(z)
             n += 1
     return n
+
+
+def mux_pr1_nachziehen(board):
+    """MUX_PR1 (U8 Pin 6 -> R30 Pad 1): Router und Restverbinder fanden den Weg zeitweise nicht (Via-Gruppe und In2-Stamm
+    belegen den früheren Ausweg südlich von Pin 6). Fehlt eine Anbindung, wird ein fester Weg auf B.Cu nördlich um U8
+    gelegt – nur wenn er zu fremdem Kupfer (Bahnen, Vias, Pads) den Abstand hält."""
+    import pcbnew
+    from pcbnew import FromMM as mm
+    fu, fr = board.FindFootprintByReference("U8"), board.FindFootprintByReference("R30")
+    p6 = [p for p in fu.Pads() if p.GetNumber() == "6"][0]
+    p1 = [p for p in fr.Pads() if p.GetNumber() == "1"][0]
+    netz = board.FindNet("MUX_PR1")
+
+    def angebunden(pad):
+        bb = pad.GetBoundingBox()
+        bb.Inflate(mm(0.05))
+        return any(t_.GetNetname() == "MUX_PR1" and t_.GetClass() == "PCB_TRACK" and
+                   (bb.Contains(t_.GetStart()) or bb.Contains(t_.GetEnd())) for t_ in board.GetTracks())
+    if angebunden(p6) and angebunden(p1):
+        return 0
+    a, b = _M(p6.GetPosition()), _M(p1.GetPosition())
+    pfad = [a, (a[0] + 0.75, a[1]), (a[0] + 0.75, 44.6), (b[0], 44.6), b]
+    w, ab = 0.15, 0.2
+    for s0, s1 in zip(pfad, pfad[1:]):
+        for t_ in board.GetTracks():
+            if t_.GetNetname() == "MUX_PR1":
+                continue
+            if t_.GetClass() == "PCB_VIA":
+                if _ps(_M(t_.GetPosition()), s0, s1) < w / 2 + pcbnew.ToMM(t_.GetWidth(pcbnew.B_Cu)) / 2 + ab:
+                    return -1
+            elif t_.GetLayer() == pcbnew.B_Cu:
+                if _ss(s0, s1, _M(t_.GetStart()), _M(t_.GetEnd())) < w / 2 + pcbnew.ToMM(t_.GetWidth()) / 2 + ab:
+                    return -1
+        for fp in board.GetFootprints():
+            for pd in fp.Pads():
+                if pd.GetNetname() == "MUX_PR1" or not pd.IsOnLayer(pcbnew.B_Cu):
+                    continue
+                bb = pd.GetBoundingBox()
+                r = (pcbnew.ToMM(bb.GetLeft()) - URSPRUNG[0], pcbnew.ToMM(bb.GetTop()) - URSPRUNG[1],
+                     pcbnew.ToMM(bb.GetRight()) - URSPRUNG[0], pcbnew.ToMM(bb.GetBottom()) - URSPRUNG[1])
+                if _rs(s0, s1, r) < w / 2 + ab:
+                    return -1
+    for s0, s1 in zip(pfad, pfad[1:]):
+        t_ = pcbnew.PCB_TRACK(board)
+        t_.SetStart(_V(*s0))
+        t_.SetEnd(_V(*s1))
+        t_.SetWidth(mm(w))
+        t_.SetLayer(pcbnew.B_Cu)
+        t_.SetNet(netz)
+        board.Add(t_)
+    return 1
+
+
+STAMM_BREITE = 8.0              # größte Breite der In2-Stammfläche WANDLER_5V [mm] (zusammen mit der festen 2-mm-Bahn)
+STAMM_Y0, STAMM_Y1_FLAECHE = 8.0, 50.6    # Länge der Stammfläche in Generator-Koordinaten (L1-Ende bis U8-Via-Gruppe)
+
+
+def stammflaeche_in2(board):
+    """05.12.2026: Der 2-mm-Stamm WANDLER_5V auf In2 (15 µm, 40 mm) war der Hauptengpass des 5,2-V-Pfads (126 mV bei 5 A).
+    Hier wird er durch eine bis zu STAMM_BREITE breite Kupferfläche auf In2 ergänzt (Zone, Priorität über der
+    3,3-V-Fläche). Ausgespart werden – samt Kanal nach außen, damit die 3,3-V-Fläche zusammenhängend bleibt –
+    3,3-V-Vias, Bohrungen und die Signalbahnen in L3 (Kupfersteg ≥ L3_MIN_STEG bleibt daneben erhalten); feste
+    Versorgungsbahnen und fremde Vias lässt der Zonenfüller mit dem normalen Abstand aus."""
+    import pcbnew
+    from pcbnew import FromMM as mm
+    ni = board.FindNet("WANDLER_5V")
+    cx, hb = STAMM_X, STAMM_BREITE / 2
+    poly = pcbnew.SHAPE_POLY_SET()
+    poly.NewOutline()
+    for x_, y_ in ((cx - hb, STAMM_Y0), (cx + hb, STAMM_Y0), (cx + hb, STAMM_Y1_FLAECHE), (cx - hb, STAMM_Y1_FLAECHE)):
+        v = _V(x_, y_)
+        poly.Append(v.x, v.y)
+
+    def kasten(x0_, y0_, x1_, y1_):
+        r = pcbnew.SHAPE_POLY_SET()
+        r.NewOutline()
+        for x_, y_ in ((x0_, y0_), (x1_, y0_), (x1_, y1_), (x0_, y1_)):
+            v = _V(x_, y_)
+            r.Append(v.x, v.y)
+        return r
+
+    def aussparen(bb, marge, kanal):
+        """bb = (x0, y0, x1, y1) des Hindernisses; kanal: Kasten bis zum äußeren Rand der Fläche (zur Anbindung der 3,3-V-Fläche)."""
+        x0_, y0_, x1_, y1_ = bb[0] - marge, bb[1] - marge, bb[2] + marge, bb[3] + marge
+        if (x0_ + x1_) / 2 < cx:
+            r = kasten(cx - hb - 1.0, y0_, x1_, y1_)
+        else:
+            r = kasten(x0_, y0_, cx + hb + 1.0, y1_)
+        if not kanal:
+            r = kasten(x0_, y0_, x1_, y1_)
+        poly.BooleanSubtract(r)
+    n_hind = 0
+    for t_ in board.GetTracks():
+        if t_.GetNetname() == "WANDLER_5V":
+            continue
+        if t_.GetClass() == "PCB_VIA":
+            c = _M(t_.GetPosition())
+            r_ = pcbnew.ToMM(t_.GetWidth(pcbnew.In2_Cu)) / 2
+            if t_.GetNetname() == "CM5_3V3" and abs(c[0] - cx) < hb + 3:
+                aussparen((c[0] - r_, c[1] - r_, c[0] + r_, c[1] + r_), 0.9, True)
+                n_hind += 1
+        elif t_.GetLayer() == pcbnew.In2_Cu:
+            a, b = _M(t_.GetStart()), _M(t_.GetEnd())
+            w_ = pcbnew.ToMM(t_.GetWidth()) / 2
+            if min(a[0], b[0]) - w_ > cx + hb + 3 or max(a[0], b[0]) + w_ < cx - hb - 3:
+                continue
+            marge = 0.45 if t_.GetNetname() in L3_FESTE_NETZE else 0.9
+            aussparen((min(a[0], b[0]) - w_, min(a[1], b[1]) - w_, max(a[0], b[0]) + w_, max(a[1], b[1]) + w_),
+                      marge, t_.GetNetname() not in L3_FESTE_NETZE)
+            n_hind += 1
+    for fp in board.GetFootprints():
+        for p_ in fp.Pads():
+            if p_.GetDrillSize().x > 0:
+                bb = p_.GetBoundingBox()
+                x0_, y0_ = pcbnew.ToMM(bb.GetLeft()) - URSPRUNG[0], pcbnew.ToMM(bb.GetTop()) - URSPRUNG[1]
+                x1_, y1_ = pcbnew.ToMM(bb.GetRight()) - URSPRUNG[0], pcbnew.ToMM(bb.GetBottom()) - URSPRUNG[1]
+                if x1_ > cx - hb - 1 and x0_ < cx + hb + 1 and y1_ > STAMM_Y0 and y0_ < STAMM_Y1_FLAECHE:
+                    aussparen((x0_, y0_, x1_, y1_), 0.9, p_.GetNetname() == "CM5_3V3")
+                    n_hind += 1
+    kern = _V(cx, (STAMM_Y0 + STAMM_Y1_FLAECHE) / 2)
+    z = pcbnew.ZONE(board)
+    z.SetLayer(pcbnew.In2_Cu)
+    z.SetNetCode(ni.GetNetCode())
+    z.SetZoneName("WANDLER_5V_Stamm_In2")
+    z.SetAssignedPriority(6)
+    ol = z.Outline()
+    n_k = 0
+    for k in range(poly.OutlineCount()):
+        if poly.Outline(k).PointInside(kern) or any(poly.Outline(k).PointInside(_V(cx, yy)) for yy in (12.0, 20.0, 30.0, 40.0)):
+            ol.AddOutline(poly.Outline(k))
+            for j in range(poly.HoleCount(k)):
+                ol.AddHole(poly.Hole(k, j), n_k)
+            n_k += 1
+    if n_k == 0:
+        raise RuntimeError("Stammfläche In2: keine Fläche übrig")
+    z.SetLocalClearance(mm(0.2))
+    z.SetMinThickness(mm(0.25))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    board.Add(z)
+    print(f"Stammfläche In2 WANDLER_5V: {n_k} Teilfläche(n), {n_hind} Hindernisse ausgespart.")
+    return 1
 
 
 def loch_abstand_bohrungen(board):
@@ -5371,6 +5639,9 @@ def fertigstellen(ses):
               " nicht für L3 freigegeben, werden neu verbunden).")
     # Alpha 2: was Freerouting offen ließ, mit dem Rasterrouter schließen (vor den Flächen)
     n_rest, offen_rest = restverbinden(board)
+    r_pr1 = mux_pr1_nachziehen(board)
+    if r_pr1:
+        print('MUX_PR1: fester Weg nördlich um U8 ' + ('gelegt.' if r_pr1 > 0 else 'nicht frei.'))
     print(f"Restverbinder: {n_rest} Verbindungen geschlossen" + (f", offen: {', '.join(offen_rest)}" if offen_rest else "") + ".")
     # R23 (Shunt, unten östlich der J7-Stifte): Siebdruckstriche der 2512-Bibliothek würden von der Lötstoppöffnung des
     # J7-Durchsteckpads beschnitten (DRC silk_over_copper) -> auf die Fab-Lage verschieben (Remove() stürzt in pcbnew
@@ -5387,6 +5658,7 @@ def fertigstellen(ses):
         if not z.GetIsRuleArea():
             board.Remove(z)
     n_l = leistungsflaechen(board)
+    n_l += stammflaeche_in2(board)
     x0, x1, H = X_LINKS, X_RECHTS, PLATINE_HOEHE
     # L3 (In2) = 3,3-V-Fläche des CM5 über die ganze Platine (Priorität über GND, feste 5-V-Bahnen ausgespart)
     z3 = pcbnew.ZONE(board)
@@ -6162,6 +6434,8 @@ JLC_DREHUNG = {
     "J13": 180, "J14": 180, "J15": 180,     # JST GH/SH stehend (wie J9b/J11)
     # J12 (FPC Kontakte oben): eigener Footprint = Geometrie der JLC/EasyEDA-Bibliothek, kein Zuschlag
     "J7": 180,                              # XT30: EasyEDA-Footprint um 180° gedreht (s. LCSC_MODELLE)
+    "C50": 180,                             # Elko (Lelon VEJ, LCSC C49439912): im EasyEDA-Footprint liegt Pad 1 (+) rechts,
+                                            # im KiCad-Footprint CP_Elec links -> 180° (IN DER JLC-VORSCHAU PRÜFEN: + zum Fasenrand)
 }
 
 

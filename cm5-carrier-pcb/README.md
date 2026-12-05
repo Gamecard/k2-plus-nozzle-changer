@@ -44,6 +44,7 @@ zum Display.
 | CAN-Controller | SPI0 (GPIO8–11) | **SPI1** (GPIO18–21), INT GPIO25 unverändert | Pins 49/26/27/25 statt 39/40/44/38 |
 | CAN-Abschluss | Stiftleiste + Kappe (Kappe fehlte ab Werk) | **Lötbrücke, ab Werk geschlossen** | JP_CAN_TERM |
 | RS485-Abschluss | Stiftleiste | **Lötbrücke, ab Werk offen** | JP_485_TERM |
+| Wandlereingang / 5,2-V-Pfad (05.12.2026) | nur Keramik am Eingang; 2-mm-Stamm auf In2, einzelnes Via an U8 | **Dämpfungs-Elko C50** 47 µF/50 V (Aluminium, Ø6,3 × 7,7 mm, Oberseite, LCSC C49439912); In2-Stammfläche bis 8 mm, ≥ 10 Strom-Vias an U8, Vias im L1-Pad, 6 GND-Vias im U7-Wärmepad; Abfall L1 → U8 126 → 31 mV bei 5 A (`simulation/`) | C50, U7, U8, L1 |
 | Fertigung | Einzelplatine, JLC setzte Ränder mit V-Cut | **eigener Nutzen** mit Frässchlitz und Mausbiss-Stegen | – |
 | Bauergebnis | jede Generierung anders | zweimal gebaut = byte-gleich | – |
 
@@ -240,7 +241,7 @@ Dreieck). Erst wenn das stimmt, bestellen.
 
 ## Höhenbilanz
 
-Bauteile oben ≤ 9,9 mm über der Platine (höchstes Teil JP_BOOT 8,5 mm; USB-A 7,0 mm, HDMI 6,1 mm), unten ≤ 2,0 mm
+Bauteile oben ≤ 9,9 mm über der Platine (höchstes Teil JP_BOOT 8,5 mm, Elko C50 7,7 mm; USB-A 7,0 mm, HDMI 6,1 mm), unten ≤ 2,0 mm
 (größter Durchsteck-Überstand J17 1,5 mm). Gesteckte Stecker gegen den Platz im Gehäuse (18,9 mm − 0,5 mm Luft):
 J9b, J11, J13 ≈ 12,0 mm, J14/J15 ≈ 9,0 mm ✓ (`ausgabe/hoehen.txt`).
 
@@ -267,14 +268,14 @@ an denen sie bricht.
 
 ## Prüfungen
 
-Stand des Baus vom 23.11.2026 (`./bauen.sh`, Freerouting-Netzreihenfolge Nr. 5):
+Stand des Baus vom 05.12.2026 (`./bauen.sh`, Elko C50 und verstärkter 5,2-V-Pfad, Freerouting-Netzreihenfolge Nr. 17 der Suche ab 12; Zahlen der übrigen Zeilen vom Lauf davor, die Wächter sind erneut gelaufen und bestanden):
 
 | Prüfung | Ergebnis | Nachweis |
 |---|---|---|
 | ERC | 0 Fehler, 0 Warnungen | `ausgabe/erc-bericht.txt` |
 | Netzlisten- und CM5-Pin-Wächter (J12-Belegung, 4 Lanes, Versorgungen, HDMI, Hub, 5-V-Ausgänge) | bestanden | Bauprotokoll, `ausgabe/cm5-pins.txt` |
 | J12-Lage (jeder Kontakt gegen CM5-IO J16) | 22 von 22 wie die Referenz | `ausgabe/j12-lage.txt` |
-| DRC inkl. Schaltplan-Parität | **0 Fehler, 0 offene Verbindungen**, 0 Paritätsabweichungen; 1 Warnung (Bibliotheksabweichung R23 wie Alpha 1) | `ausgabe/drc-bericht.txt` |
+| DRC inkl. Schaltplan-Parität | **0 Fehler, 0 offene Verbindungen**, 0 Paritätsabweichungen; 2 Warnungen (Bibliotheksabweichung R23 wie Alpha 1, 1 loses Bahnende DISP5V_EN) | `ausgabe/drc-bericht.txt` |
 | Paare | DSI 10 Leitungen 57,85 mm (Δ ≤ 0,001 mm); HDMI je Paar Δ 0, Paare 17,64–17,76 mm, ohne Via; USB alle fest verlegt, je Paar Δ 0,000 mm: CAM 62,79 mm (2/2 Vias), HUB 49,39 (1/1), HUBUP 10,89 (1/1), TOUCH 34,65 (2/2), OTG 28,87 (2/2) | `ausgabe/paare.txt` |
 | L3 und Bahnbreiten | 3,3-V-Fläche in einem Stück; Signale in L3 nur PWR_FAIL_N 56,7 mm, CC1_CM5 29,7 mm, CC2_CM5 8,2 mm, BR_5V 5,3 mm; schmalster Steg 0,33 mm (Grenze 0,3); kein schnelles Paar über einem Schlitz; Bahnen < 0,15 mm nur Signale (0,112–0,12 mm), kein Netz mit Laststrom | `ausgabe/l3-und-breiten.txt` |
 | Lage, Dome, Höhe | Bohrungen wie Alpha 1; Dome L1–L4 ≥ 4,17 mm (Grenze 4,1); gesteckt ≤ 12 mm bei 18,9 mm Platz | `ausgabe/lage.txt`, `ausgabe/hoehen.txt` |

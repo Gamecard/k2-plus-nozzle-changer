@@ -1,4 +1,5 @@
-DRC: 1 Einträge (Fehler 0, Warnungen 1)
+DRC: 2 Einträge (Fehler 0, Warnungen 2)
     warning  lib_footprint_mismatch              1
+    warning  track_dangling                      1
 Nicht verbunden: 0 Einträge (Fehler 0, Warnungen 0)
 Schaltplan-Parität: 0 Einträge (Fehler 0, Warnungen 0)

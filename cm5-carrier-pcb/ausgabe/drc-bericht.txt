@@ -1,11 +1,14 @@
 ** Drc report for k2-cm5-traeger.kicad_pcb **
-** Created on 2026-11-23T14:10:35 **
+** Created on 2026-12-05T09:20:43 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 1 DRC violations **
+** Found 2 DRC violations **
 [lib_footprint_mismatch]: Footprint "R_2512_6332Metric" stimmt nicht mit Kopie in Bibliothek "Resistor_SMD" überein.
     Local override; warning
     @(56.8500 mm, 52.2000 mm): Footprint R23
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(83.9011 mm, 61.5030 mm): Leiterbahn [DISP5V_EN] auf F.Cu, Länge 1.1991 mm
 
 ** Found 0 unconnected pads **
 

@@ -14,6 +14,8 @@ Schätzwerte sind als solche markiert.
 | – (neu) | Display nur über DSI möglich | HDMI vollständig vorgesehen (Buchse J16 Nachrüstoption), USB-A J17 für Touch über Hub |
 | N4/B6 | JP_CAN_TERM als Stiftleiste – JLC steckt keine Kappe | ab Werk geschlossene Lötbrücke |
 | N13, Fallgeschichte V-Cut | Stecker an Kanten, an die JLC Ränder mit V-Cut setzt | eigener Nutzen mit Frässchlitz und Mausbiss-Stegen; Prüfregeln im Generator (`ausgabe/nutzen/nutzen-pruefung.txt`) |
+| Simulation 05.12.2026, Befund 1 | VIN-Spitze beim Einstecken des XT30 unter 24 V ≈ 38,8 V (Abs.-Max. LMR51450 38 V), nur Keramik am Eingang | Dämpfungs-Elko C50 47 µF/50 V (Aluminium, Ø6,3, Oberseite): Bezugsfall 24,9 V, I²t ≈ 0,04 A²s |
+| Simulation 05.12.2026, Befund 5 | 5,2-V-Pfad: 126 mV L1→U8, Einzel-Via mit 4,5 A, GND-Via am Wandler mit 4,4 A | In2-Stammfläche, 6 Strom-Vias an U8 (größter Einzelstrom 1,6 A), 6 GND-Vias im Wärmepad von U7, Vias im L1-Pad; L1→U8 bei 5 A 126 → 31 mV |
 | M12 | CM5 63–70 °C ohne Luftstrom | Lüfteranschluss J14 (wie Raspberry Pi 5) |
 | E2 | keine serielle Konsole | J15 nach Pi-Debugstecker-Spezifikation, UART3 |
 | N9 | FH12-22S knapp, jetzt **nicht lieferbar** | ersetzt (Punkt 2 Lastenheft) |
@@ -53,7 +55,7 @@ Schätzwerte sind als solche markiert.
 | K2 | **CAN an SPI1** statt SPI0 | Software-Umstellung | siehe V2 | – |
 | K3 | **Keine Bootloader-Ausgabe an J15**: der UART0-Abgriff (Lötbrücke JP_CON_TX) entfiel im Endstand, weil seine zweite lange Leitung im Fanout unter dem CM5-Stecker A nicht verlegbar war | Fehlersuche im Bootloader nur über die Debug-Testpunkte des CM5 bzw. GPIO14 | – | – |
 | K4 | **Konsole ohne eigenen ESD-Schutz**: TX über 120 Ω direkt am CM5, RX über Ioff-Puffer | ESD beim Stecken | GPIO8 beschädigt | nur stromlos/geerdet stecken |
-| K5 | **Strombudget Wandler 5 A**: CM5 (Spitze ≈ 2,9 A inkl. DSI-3,3 V) + Display ≤ 2,63 A + USB-A ≤ 1,06 A + Lüfter ≤ 0,6 A + HDMI ≤ 0,41 A = 7,6 A rechnerisch | alle gleichzeitig an der Grenze | Wandler begrenzt, 5,2 V bricht kurz ein, CM5 setzt zurück | INA226 0x41 (CM5) beobachten; Display 2 A ist bei normalem Betrieb (CM5 ≈ 1,1 A) gedeckt |
+| K5 | **Strombudget Wandler 5 A**: CM5 (Spitze ≈ 2,9 A inkl. DSI-3,3 V) + Display ≤ 2,63 A + USB-A ≤ 1,06 A + Lüfter ≤ 0,6 A + HDMI ≤ 0,41 A = 7,6 A rechnerisch | alle gleichzeitig an der Grenze | Wandler begrenzt, 5,2 V bricht kurz ein, CM5 setzt zurück | INA226 0x41 (CM5) beobachten; Display 2 A ist bei normalem Betrieb (CM5 ≈ 1,1 A) gedeckt. **J13 nicht im Betrieb stecken** (nur bei ausgeschaltetem Gerät) |
 | K6 | **HDMI-Buchse nicht bestückt** | Nachlöten von Hand (Raster 0,5 mm) | Lötbrücke zwischen Signalpins | Anleitung README, Durchgangsprüfung |
 | K7 | **Kein ESD-Baustein auf den TMDS-Paaren** (wie CM5-IO-Board; der CM5 hat interne Schutzstrukturen), ESD nur auf CEC/DDC/HPD | ESD beim Stecken des HDMI-Kabels | HDMI1 des CM5 beschädigt | Kabel nur bei ausgeschaltetem Gerät stecken |
 | K8 | **Hub teilt sich 480 Mbit/s** zwischen dem Gerät am Flachkabel J1 und J17 | Kamera + Touch gleichzeitig | geringere Bildrate der Kamera (Touch braucht < 1 Mbit/s) | – |
@@ -65,6 +67,11 @@ Schätzwerte sind als solche markiert.
 | K17 | **Restverbindungen und Signale in L3**: was Freerouting offen ließ, verlegt der Generator mit einem Rasterrouter (0,12–0,15 mm, 0,1-mm-Raster, treppenförmig). In der 3,3-V-Lage L3 laufen nur freigegebene statische Signale (Liste `L3_SIGNAL_ERLAUBT` im Generator), Endstand: **PWR_FAIL_N 56,7 mm, CC1_CM5 29,7 mm, CC2_CM5 8,2 mm, BR_5V 5,3 mm** (zusammen 99,8 mm); schmalster 3,3-V-Steg daneben 0,33 mm (Grenze 0,3 mm), Fläche zusammenhängend, kein schnelles Paar auf L4 darüber (Wächter `pruefe-l3`, `ausgabe/l3-und-breiten.txt`). Bahnen unter 0,15 mm: nur Signale, je 0,112–0,12 mm, Liste ebenda | Bezugsfläche für L4 an diesen Stellen unterbrochen; 0,112 mm ist fertigungsnah (JLC: 0,09 mm) | kein Funktionsfehler zu erwarten (statische Pegel; 3,3 V über die übrige Fläche verbunden; kein Netz mit Laststrom unter 0,15 mm) | in einer Folgeversion Platzierung unter dem CM5-Stecker A weiter entzerren |
 | K18 | **L4-Paare über den festen Versorgungsbahnen in L3** (Bestand seit Alpha 1: 24-V-Stamm, J10-VBUS): TOUCH und OTG kreuzen dort die Schlitzkanten ihrer Bezugsfläche (je 2 Kanten à 0,2 mm) | kleine Impedanzstoßstelle | unkritisch bei USB 2.0; ein Umweg ist nicht möglich (der 24-V-Stamm in L3 trennt die Fläche zwischen Kante A und Wandler vollständig) | Hinweis im Wächter `ausgabe/l3-und-breiten.txt` |
 | K14 | Alle Kompromisse K1–K15 von Alpha 1, soweit nicht oben erledigt (Sicherung F1 flink, kein Verdrehschutz am Flachkabel, USB-ESD ohne VBUS, L3 als 3,3-V-Fläche mit eingelegten Bahnen, THT J7, Ethernet 100 Mbit/s, Supercap nicht umgesetzt) | unverändert | unverändert | siehe Alpha 1 |
+
+## 4a. Umbau vom 05.12.2026 (Elko C50, Leistungspfad): bestellfertig
+- Stand: ERC sauber, DRC 0 Fehler / 0 offene Verbindungen, alle Wächter grün, Fertigungsdaten, Nutzen und Bilder neu erzeugt (Freerouting-Netzreihenfolge Nr. 17 der Suche ab 12). MUX_PR1 (U8 Pin 6 → R30) ist fest verlegt: B.Cu nach Osten, Via (107,5|87,7), F.Cu nach Nordwesten, Via im R30-Pad 1; die Via-Gruppe an U8 wurde dafür auf 6 Vias verkleinert.
+- Der größte Einzelstrom im 5,2-V-Pfad ist 1,61 A (erstes Via an U8, Spannungsabfall L1 → U8 30,5 mV bei 5 A, vorher 126 mV).
+- Noch zu tun vor der Bestellung: ESR des Elkos C50 im Lelon-Datenblatt prüfen (Simulation: wirksam bei 0,3–1 Ω), Drehung von C50 (Zuschlag 180°) und das Via im Pad von R30 in der JLC-Vorschau prüfen.
 
 ## 5. Was nicht geprüft wurde
 
