@@ -192,6 +192,13 @@ ISO 2768-mK sind für die Fertigung festgelegt und nicht gesondert nachgerechnet
 3. In der Endlage Hubmagnete aus – die Feder schließt den Riegel, Sensor G1 meldet „zu“, Sensor G2 meldet Arm/Filament.
 4. Zurückfahren: Die Patrone wird aus der Rastung gezogen.
 
+**Video:** [`bilder/p19v2_wechselablauf.mp4`](bilder/p19v2_wechselablauf.mp4) (56 s) zeigt beide Abläufe nacheinander als
+Bewegungsstudie im CAD-Modell: Ablegen an einem Platz, Querfahrt, Aufnehmen am Nachbarplatz – in Zeitlupe und dreimal
+hintereinander (von vorn, von hinten, Detail Andruckarm mit Rolle und Förderrädern). Die Zeiten im Video sind frei gewählt und
+nicht die gerechnete Wechselzeit; Kabel und Schläuche sind im Modell starre Körper und fahren unverbogen mit.
+
+[![Standbild aus dem Video des Wechselablaufs](bilder/p19v2_wechselablauf_vorschau.png)](bilder/p19v2_wechselablauf.mp4)
+
 Gerechnete Wechselzeit (Ablegen + Aufnehmen, Annahmen: Beschleunigung 20 000 mm/s², langsames Andocken auf den letzten 4 mm,
 Hubmagnet 40 ms, Sensorabfragen): **1,38 s** zum Nachbarplatz, **1,63 s** zum entferntesten Platz – ohne Vorheizen und ohne die
 Fahrt vom Druckteil zur Ablage. Ziel waren 2 s, höchstens 3 s.
